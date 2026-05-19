@@ -81,41 +81,6 @@
     </div>
   </div>
 
-  <div class="edu-card-bottom">
-    <div class="learning-progress-card">
-      <h3>學習進度與積分</h3>
-
-      <p>
-        衛教閱讀：
-        <strong id="read-count">0</strong> /
-        <strong id="total-read-count">50</strong> 篇
-      </p>
-
-      <div class="progress-row">
-        <div class="progress-bar">
-          <div id="learning-progress-fill"></div>
-        </div>
-        <span id="learning-percent">0%</span>
-      </div>
-
-      <div class="learning-stats">
-  <div>
-    <span>我的成就</span>
-    <strong id="learning-badge">🌱 新手學員</strong>
-  </div>
-
-  <div>
-    <span>積分數</span>
-    <strong id="learning-points">0 P</strong>
-  </div>
-</div>
-
-<button class="point-info-btn" onclick="showPointInfo()">
-  ❔ 積分說明
-</button>
-
-    </div>
-  </div>
 </div>
 
       <!-- SOS 緊急 -->
@@ -279,63 +244,95 @@
     </div>
   </section>
 
-  <!-- 衛教內容頁 -->
-
+<!-- 衛教內容頁 -->
 <section id="edu-menu-page" class="page hidden">
   <div class="quiz-menu-card">
     <h2>📚 衛教知識庫</h2>
     <p>請選擇一個主題閱讀衛教內容。</p>
 
     <div class="edu-menu-buttons">
-      <button onclick="showEduCategory('firstAid')">
-  🚑 急救處置
-  <span>CPR 與 AED、異物梗塞、低血糖處理、失去意識但仍有呼吸、心肌梗塞急救</span>
-</button>
 
-      <button onclick="showEduCategory('traumaCare')">
-        🩹 外傷照護
-        <span>燒燙傷、流鼻血、扭傷、毒蛇咬傷、開放性骨折</span>
+      <button onclick="showEduCategory('firstAid')" class="edu-card first-aid">
+        <div class="edu-card-icon">🚑</div>
+        <div class="edu-card-text">
+          <h3>急救處置</h3>
+          <span>CPR、異物梗塞、低血糖等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('woundHomeCare')">
-        🏠 居家照護
-        <span>傷口照護、感染觀察、居家安全、睡眠衛生、肺部復原</span>
+      <button onclick="showEduCategory('traumaCare')" class="edu-card trauma-care">
+        <div class="edu-card-icon">🩹</div>
+        <div class="edu-card-text">
+          <h3>外傷照護</h3>
+          <span>燒燙傷、流鼻血、扭傷等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('tubeSwallowCare')">
-      🧪 管路灌食
-      <span>鼻胃管進食前檢查、鼻胃管進食後照護、管路固定、管路感染預防、吞嚥困難與吸入性肺炎</span>
+      <button onclick="showEduCategory('woundHomeCare')" class="edu-card home-care">
+        <div class="edu-card-icon">🏠</div>
+        <div class="edu-card-text">
+          <h3>居家照護</h3>
+          <span>傷口、睡眠、居家安全等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('postpartumCare')">
-      🤱 產後照護
-      <span>第一次下床、哺乳保護、姿勢變換、活動安全、照護者協助</span>
+      <button onclick="showEduCategory('tubeSwallowCare')" class="edu-card tube-care">
+        <div class="edu-card-icon">🧪</div>
+        <div class="edu-card-text">
+          <h3>管路灌食</h3>
+          <span>鼻胃管、管路固定、吞嚥照護等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('chronicCare')">
-        🩺 慢病管理
-        <span>高血壓照護、糖尿病足部照護、慢性腎臟病、腎臟病高磷飲食限制、心臟衰竭居家照護</span>
+      <button onclick="showEduCategory('postpartumCare')" class="edu-card postpartum-care">
+        <div class="edu-card-icon">🤱</div>
+        <div class="edu-card-text">
+          <h3>產後照護</h3>
+          <span>下床、哺乳、姿勢變換等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('nutritionCare')">
-        🍽️ 營養代謝
-        <span>代謝症候群、腰圍與健康風險、胃食道逆流、缺鐵性貧血、茶與咖啡影響吸收</span>
+      <button onclick="showEduCategory('chronicCare')" class="edu-card chronic-care">
+        <div class="edu-card-icon">🩺</div>
+        <div class="edu-card-text">
+          <h3>慢病管理</h3>
+          <span>高血壓、糖尿病、腎臟病等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('neuroEmergency')">
-    🧠 神經急症
-      <span>腦經急危徵象、中風 FAST 辨識、癲癇發作處理、意識不清資訊、兒童頭部外傷觀察</span>
+      <button onclick="showEduCategory('nutritionCare')" class="edu-card nutrition-care">
+        <div class="edu-card-icon">⚖️</div>
+        <div class="edu-card-text">
+          <h3>營養代謝</h3>
+          <span>代謝症候群、胃食道逆流等 5 項</span>
+        </div>
       </button>
 
-      <button onclick="showEduCategory('elderlyCare')">
-  👵 高齡照護
-  <span>跌倒預防、骨質疏鬆、壓傷、失智預防、高齡營養照護</span>
-</button>
+      <button onclick="showEduCategory('neuroEmergency')" class="edu-card neuro-care">
+        <div class="edu-card-icon">🧠</div>
+        <div class="edu-card-text">
+          <h3>神經急症</h3>
+          <span>中風、癲癇、意識不清等 5 項</span>
+        </div>
+      </button>
 
-      <button onclick="showEduCategory('medicationSafety')">
-  💊 用藥安全
-  <span>正確用藥觀念、中藥與西藥間隔、抗生素正確使用、抗凝血藥物注意事項、多重用藥安全</span>
-</button>
+      <button onclick="showEduCategory('elderlyCare')" class="edu-card elderly-care">
+        <div class="edu-card-icon">👵</div>
+        <div class="edu-card-text">
+          <h3>高齡照護</h3>
+          <span>跌倒、骨鬆、壓傷、失智等 5 項</span>
+        </div>
+      </button>
+
+      <button onclick="showEduCategory('medicationSafety')" class="edu-card medication-care">
+        <div class="edu-card-icon">💊</div>
+        <div class="edu-card-text">
+          <h3>用藥安全</h3>
+          <span>正確用藥、抗生素、抗凝血等 5 項</span>
+        </div>
+      </button>
+
+    </div>
 
     <button class="back-btn" onclick="showPage('home-page')">
       ⬅ 回首頁
@@ -346,7 +343,7 @@
 
   <!-- 衛教內容閱讀頁 -->
 <section id="edu-page" class="page hidden">
-  <div class="edu-card">
+  <div class="edu-reading-card">
     <h2 id="edu-title">📚 衛教內容</h2>
 
     <p id="edu-subtitle" class="edu-subtitle">
@@ -356,10 +353,6 @@
     <div id="edu-content" class="edu-content">
       <p>請選擇一個項目查看衛教內容。</p>
     </div>
-
-    <button class="back-btn" onclick="showPage('edu-menu-page')">
-      ⬅ 回衛教主題
-    </button>
   </div>
 </section>
 
@@ -505,34 +498,6 @@
   </div>
 
 
-<div id="point-info-popup" class="mood-popup hidden">
-  <div class="popup-content point-info-box">
-    <button class="point-close-btn" onclick="closePointInfo()">×</button>
-
-    <h3>🏅 積分使用說明</h3>
-
-    <p>
-      透過閱讀衛教內容與完成衛教闖關，可以累積學習積分，
-      幫助你追蹤自己的健康學習進度。
-    </p>
-
-<div class="point-rules">
-  <p>📋 完成每日健康紀錄：<strong>+30 P</strong></p>
-  <p>📖 閱讀一篇衛教內容滿 10 分鐘：<strong>+50 P</strong></p>
-  <p>🧠 完成一次衛教闖關：<strong>+100 P</strong></p>
-  <p>⭐ 答對題目越多，代表健康知識掌握越好</p>
-  <p>🏆 閱讀篇數越多，可解鎖不同學習稱號</p>
-</div>
-
-    <p class="point-note">
-      目前積分為學習鼓勵用途，讓你對日常衛教常識更了解喔。
-    </p>
-
-    <button class="point-main-close" onclick="closePointInfo()">
-      關閉
-    </button>
-  </div>
-</div>
 
 
 </body>

@@ -3201,12 +3201,12 @@ function showEduCategory(categoryKey) {
 
 
 contentBox.innerHTML += `
-  <div class="edu-after-actions">
-    <button onclick="showPage('quiz-menu-page')">
+  <div class="edu-action-buttons">
+    <button class="quiz-btn" onclick="showPage('quiz-menu-page')">
       🧠 我讀完了，去衛教闖關
     </button>
 
-    <button onclick="showPage('edu-menu-page')">
+    <button class="back-btn" onclick="showPage('edu-menu-page')">
       📚 回衛教主題
     </button>
   </div>
